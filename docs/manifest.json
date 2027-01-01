@@ -1,0 +1,42 @@
+{
+    "id": "./",
+    "name": "My Bible – كتابي المقدس",
+    "short_name": "My Bible",
+    "description": "تطبيق My Bible – كتابي المقدس لقراءة ودراسة الكتاب المقدس والتفسير والملاحظات وخطط القراءة وصيدلية الآيات بدون إعلانات.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "display_override": ["standalone", "minimal-ui"],
+    "orientation": "any",
+    "lang": "ar",
+    "dir": "rtl",
+    "background_color": "#FFFFFF",
+    "theme_color": "#6D4C41",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
