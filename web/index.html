@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="تطبيق My Bible – كتابي المقدس لقراءة ودراسة الكتاب المقدس والتفسير والملاحظات وخطط القراءة وصيدلية الآيات.">
+  <meta name="theme-color" content="#6D4C41">
+
+  <!-- iOS / Apple PWA tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="My Bible">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <!-- Favicon & Web App Manifest -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>My Bible – كتابي المقدس</title>
+
+  <style>
+    :root {
+      --mb-brown: #6D4C41;
+      --mb-dark-brown: #2D1B12;
+      --mb-gold: #E5B56A;
+      --mb-ivory: #FFF7E8;
+      --mb-cream: #F4EBDD;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #FFFFFF;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Initial branded splash matching SplashScreen before Flutter first frame */
+    .pwa-boot-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: grid;
+      place-items: center;
+      background-color: #FFFFFF;
+      transition: opacity 0.22s ease;
+    }
+
+    .pwa-boot-splash.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pwa-boot-splash img {
+      width: 175px;
+      height: 175px;
+      object-fit: contain;
+    }
+
+    /* Web-only install pill (unobtrusive above bottom navigation) */
+    .pwa-install-wrap {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+      left: 14px;
+      z-index: 9500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #2B1A10 0%, #4A2E1E 100%);
+      color: var(--mb-ivory);
+      border: 1px solid rgba(229, 181, 106, 0.65);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .pwa-install-wrap[hidden] {
+      display: none !important;
+    }
+
+    .pwa-install-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--mb-ivory);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border-radius: 999px;
+    }
+
+    .pwa-install-btn:hover {
+      background: rgba(229, 181, 106, 0.14);
+    }
+
+    .pwa-install-btn .pwa-install-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .pwa-install-dismiss {
+      appearance: none;
+      border: 0;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--mb-gold);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .pwa-install-dismiss:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Centralized Update Notification Banner */
+    .pwa-update-banner {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 12px);
+      inset-inline: 12px;
+      margin-inline: auto;
+      max-width: 540px;
+      z-index: 9600;
+      background: #1C110A;
+      color: var(--mb-ivory);
+      border: 1.5px solid var(--mb-gold);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .pwa-update-banner[hidden] {
+      display: none !important;
+    }
+
+    .pwa-update-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .pwa-update-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pwa-update-apply {
+      appearance: none;
+      border: 0;
+      background: var(--mb-gold);
+      color: #1C110A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .pwa-update-apply:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .pwa-update-dismiss {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 247, 232, 0.75);
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    /* Native accessible dialog for manual / iOS Safari install instructions */
+    dialog#pwa-install-dialog {
+      border: 1.5px solid var(--mb-gold);
+      border-radius: 20px;
+      background: #1B110A;
+      color: var(--mb-ivory);
+      max-width: min(92vw, 420px);
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      direction: rtl;
+    }
+
+    dialog#pwa-install-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog#pwa-install-dialog::backdrop {
+      background: rgba(10, 6, 3, 0.68);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .pwa-dialog-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pwa-dialog-head img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--mb-gold);
+    }
+
+    .pwa-dialog-head h1 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--mb-gold);
+    }
+
+    .pwa-dialog-steps {
+      margin: 0 0 16px 0;
+      padding-inline-start: 20px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--mb-ivory);
+    }
+
+    .pwa-dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .pwa-dialog-close {
+      appearance: none;
+      border: 0;
+      background: var(--mb-gold);
+      color: #1B110A;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="pwa-boot-splash" class="pwa-boot-splash" aria-hidden="true">
+    <img src="icons/Icon-192.png" alt="My Bible">
+  </div>
+
+  <aside id="pwa-update-banner" class="pwa-update-banner" role="status" aria-live="polite" hidden>
+    <span class="pwa-update-text">يتوفر تحديث جديد لتطبيق My Bible</span>
+    <div class="pwa-update-actions">
+      <button id="pwa-update-apply" type="button" class="pwa-update-apply">تحديث الآن</button>
+      <button id="pwa-update-dismiss" type="button" class="pwa-update-dismiss" aria-label="إغلاق إشعار التحديث">×</button>
+    </div>
+  </aside>
+
+  <div id="pwa-install-wrap" class="pwa-install-wrap" hidden>
+    <button id="pwa-install-btn" type="button" class="pwa-install-btn">
+      <img src="icons/Icon-192.png" alt="" class="pwa-install-icon">
+      <span>تثبيت My Bible</span>
+    </button>
+    <button id="pwa-install-dismiss" type="button" class="pwa-install-dismiss" aria-label="إخفاء زر التثبيت">×</button>
+  </div>
+
+  <dialog id="pwa-install-dialog" closedby="any" aria-labelledby="pwa-install-dialog-title">
+    <div class="pwa-dialog-head">
+      <img src="icons/Icon-192.png" alt="My Bible">
+      <h1 id="pwa-install-dialog-title">تثبيت تطبيق My Bible</h1>
+    </div>
+    <ol id="pwa-install-steps" class="pwa-dialog-steps"></ol>
+    <div class="pwa-dialog-footer">
+      <button id="pwa-install-dialog-close" type="button" class="pwa-dialog-close" autofocus>حسناً</button>
+    </div>
+  </dialog>
+
+  <script src="pwa.js" defer></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

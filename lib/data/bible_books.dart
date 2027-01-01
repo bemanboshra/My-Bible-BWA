@@ -1,0 +1,81 @@
+import '../models/bible_book.dart';
+
+// =====================================================
+// OLD TESTAMENT
+// =====================================================
+
+const List<BibleBook> oldTestamentBooks = [
+  BibleBook(name: 'التكوين', chapters: 50),
+  BibleBook(name: 'الخروج', chapters: 40),
+  BibleBook(name: 'اللاويين', chapters: 27),
+  BibleBook(name: 'العدد', chapters: 36),
+  BibleBook(name: 'التثنية', chapters: 34),
+  BibleBook(name: 'يشوع', chapters: 24),
+  BibleBook(name: 'القضاة', chapters: 21),
+  BibleBook(name: 'راعوث', chapters: 4),
+  BibleBook(name: 'صموئيل الأول', chapters: 31),
+  BibleBook(name: 'صموئيل الثاني', chapters: 24),
+  BibleBook(name: 'الملوك الأول', chapters: 22),
+  BibleBook(name: 'الملوك الثاني', chapters: 25),
+  BibleBook(name: 'أخبار الأيام الأول', chapters: 29),
+  BibleBook(name: 'أخبار الأيام الثاني', chapters: 36),
+  BibleBook(name: 'عزرا', chapters: 10),
+  BibleBook(name: 'نحميا', chapters: 13),
+  BibleBook(name: 'أستير', chapters: 10),
+  BibleBook(name: 'أيوب', chapters: 42),
+  BibleBook(name: 'المزامير', chapters: 150),
+  BibleBook(name: 'الأمثال', chapters: 31),
+  BibleBook(name: 'الجامعة', chapters: 12),
+  BibleBook(name: 'نشيد الأنشاد', chapters: 8),
+  BibleBook(name: 'إشعياء', chapters: 66),
+  BibleBook(name: 'إرميا', chapters: 52),
+  BibleBook(name: 'مراثي إرميا', chapters: 5),
+  BibleBook(name: 'حزقيال', chapters: 48),
+  BibleBook(name: 'دانيال', chapters: 12),
+  BibleBook(name: 'هوشع', chapters: 14),
+  BibleBook(name: 'يوئيل', chapters: 3),
+  BibleBook(name: 'عاموس', chapters: 9),
+  BibleBook(name: 'عوبديا', chapters: 1),
+  BibleBook(name: 'يونان', chapters: 4),
+  BibleBook(name: 'ميخا', chapters: 7),
+  BibleBook(name: 'ناحوم', chapters: 3),
+  BibleBook(name: 'حبقوق', chapters: 3),
+  BibleBook(name: 'صفنيا', chapters: 3),
+  BibleBook(name: 'حجي', chapters: 2),
+  BibleBook(name: 'زكريا', chapters: 14),
+  BibleBook(name: 'ملاخي', chapters: 4),
+];
+
+// =====================================================
+// NEW TESTAMENT
+// =====================================================
+
+const List<BibleBook> newTestamentBooks = [
+  BibleBook(name: 'متى', chapters: 28),
+  BibleBook(name: 'مرقس', chapters: 16),
+  BibleBook(name: 'لوقا', chapters: 24),
+  BibleBook(name: 'يوحنا', chapters: 21),
+  BibleBook(name: 'أعمال الرسل', chapters: 28),
+  BibleBook(name: 'رومية', chapters: 16),
+  BibleBook(name: 'كورنثوس الأولى', chapters: 16),
+  BibleBook(name: 'كورنثوس الثانية', chapters: 13),
+  BibleBook(name: 'غلاطية', chapters: 6),
+  BibleBook(name: 'أفسس', chapters: 6),
+  BibleBook(name: 'فيلبي', chapters: 4),
+  BibleBook(name: 'كولوسي', chapters: 4),
+  BibleBook(name: 'تسالونيكي الأولى', chapters: 5),
+  BibleBook(name: 'تسالونيكي الثانية', chapters: 3),
+  BibleBook(name: 'تيموثاوس الأولى', chapters: 6),
+  BibleBook(name: 'تيموثاوس الثانية', chapters: 4),
+  BibleBook(name: 'تيطس', chapters: 3),
+  BibleBook(name: 'فليمون', chapters: 1),
+  BibleBook(name: 'عبرانيين', chapters: 13),
+  BibleBook(name: 'يعقوب', chapters: 5),
+  BibleBook(name: 'بطرس الأولى', chapters: 5),
+  BibleBook(name: 'بطرس الثانية', chapters: 3),
+  BibleBook(name: 'يوحنا الأولى', chapters: 5),
+  BibleBook(name: 'يوحنا الثانية', chapters: 1),
+  BibleBook(name: 'يوحنا الثالثة', chapters: 1),
+  BibleBook(name: 'يهوذا', chapters: 1),
+  BibleBook(name: 'رؤيا يوحنا اللاهوتي', chapters: 22),
+];

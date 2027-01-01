@@ -1,0 +1,184 @@
+name: bible_tracker
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.5.3
+  share_plus: ^13.3.1
+  google_fonts: ^8.2.1
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
+  gal: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/dev_logo_light.jpg
+    - assets/images/dev_logo_dark.jpg
+    - assets/images/coptic_bg.jpg
+    - assets/images/app_icon.png
+    - assets/images/app_icon_original.png
+    - assets/images/old_testament.png
+    - assets/images/new_testament.png
+    - assets/images/canonical_books.png
+    - assets/images/chapter_scroll.jpg
+    - assets/images/chapter_cross.jpg
+    - assets/images/card_bg_bible_glow.jpg
+    - assets/images/card_bg_stained_glass.jpg
+    - assets/images/card_bg_monk_prayer.jpg
+    - assets/images/card_bg_cathedral.jpg
+    - assets/images/card_bg_cross_candle.jpg
+    - assets/images/card_bg_cross_sprout.jpg
+    - assets/images/card_bg_church_sky.jpg
+    - assets/images/card_bg_bible_mountain.jpg
+    - assets/images/card_bg_path_rays.jpg
+    - assets/images/card_bg_candle_dark.jpg
+    - assets/images/card_bg_monk_arch.jpg
+    - assets/images/card_bg_bible_icon.jpg
+    - assets/images/card_bg_empty_tomb.jpg
+    - assets/images/card_bg_monk_desert.jpg
+    - assets/images/card_bg_crown_crosses.jpg
+    - assets/images/card_bg_monk_candle.jpg
+    - assets/images/card_bg_knight_christ.jpg
+    - assets/images/card_bg_walking_with_christ.jpg
+    - assets/images/card_bg_parchment_quill.jpg
+    - assets/images/card_bg_cross_contemplation.jpg
+    - assets/images/card_bg_prayer_field_cross.jpg
+    - assets/images/card_bg_bible_divine_light.jpg
+    - assets/images/card_bg_bible_morning_sun.jpg
+    - assets/images/card_bg_bible_candle_study.jpg
+    - assets/images/card_bg_bible_dark_glow.jpg
+    - assets/images/card_bg_monk_bowing.jpg
+    - assets/images/card_bg_monk_rosary.jpg
+    - assets/images/card_bg_old_parchment.jpg
+    - assets/images/card_bg_knight_texture.jpg
+    - assets/images/card_bg_two_coptic_monks.jpg
+    - assets/images/card_bg_monk_censer.jpg
+    - assets/images/card_bg_cave_sanctuary.jpg
+    - assets/images/card_bg_virgin_mary_icon.jpg
+    - assets/images/card_bg_doves_dark.jpg
+    - assets/images/card_bg_doves_burgundy.jpg
+    - assets/images/card_bg_monk_orans_prayer.jpg
+    - assets/images/card_bg_monk_wilderness_walk.jpg
+    - assets/images/card_bg_monk_prayer_saint_bw.jpg
+    - assets/images/card_bg_monk_prayer_saint_color.jpg
+    - assets/images/التكوين.png
+    - assets/images/الخروج.png
+    - assets/images/اللاويين.png
+    - assets/images/العدد.png
+    - assets/images/التثنية.png
+    - assets/images/يشوع.png
+    - assets/images/القضاة.png
+    - assets/images/راعوث.png
+    - assets/images/صموئيل الأول.png
+    - assets/images/صموئيل الثاني.png
+    - assets/images/الملوك الأول.png
+    - assets/images/الملوك الثاني.png
+    - assets/images/أخبار الأيام الأول.png
+    - assets/images/أخبار الأيام الثاني.png
+    - assets/images/عزرا.png
+    - assets/images/نحميا.png
+    - assets/images/أستير.png
+    - assets/images/أيوب.png
+    - assets/images/المزامير.png
+    - assets/images/الأمثال.png
+    - assets/images/الجامعة.png
+    - assets/images/نشيد الأنشاد.png
+    - assets/images/إشعياء.png
+    - assets/images/إرميا.png
+    - assets/images/مراثي إرميا.png
+    - assets/images/حزقيال.png
+    - assets/images/دانيال.png
+    - assets/images/هوشع.png
+    - assets/images/يوئيل.png
+    - assets/images/عاموس.png
+    - assets/images/عوبديا.png
+    - assets/images/يونان.png
+    - assets/images/ميخا.png
+    - assets/images/ناحوم.png
+    - assets/images/حبقوق.png
+    - assets/images/صفنيا.png
+    - assets/images/حجي.png
+    - assets/images/زكريا.png
+    - assets/images/ملاخي.png
+
+    - assets/images/طوبيا.png
+    - assets/images/يهوديت.png
+    - assets/images/تتمة أستير.png
+    - assets/images/الحكمة.png
+    - assets/images/يشوع بن سيراخ.png
+    - assets/images/باروخ.png
+    - assets/images/تتمة دانيال.png
+    - assets/images/المكابيين الأول.png
+    - assets/images/المكابيين الثاني.png
+    - assets/images/المزمور 151.png
+
+    - assets/images/متى.png
+    - assets/images/مرقس.png
+    - assets/images/لوقا.png
+    - assets/images/يوحنا.png
+    - assets/images/أعمال الرسل.png
+    - assets/images/رومية.png
+    - assets/images/كورنثوس الأولى.png
+    - assets/images/كورنثوس الثانية.png
+    - assets/images/غلاطية.png
+    - assets/images/أفسس.png
+    - assets/images/فيلبي.png
+    - assets/images/كولوسي.png
+    - assets/images/تسالونيكي الأولى.png
+    - assets/images/تسالونيكي الثانية.png
+    - assets/images/تيموثاوس الأولى.png
+    - assets/images/تيموثاوس الثانية.png
+    - assets/images/تيطس.png
+    - assets/images/فليمون.png
+    - assets/images/عبرانيين.png
+    - assets/images/يعقوب.png
+    - assets/images/بطرس الأولى.png
+    - assets/images/بطرس الثانية.png
+    - assets/images/يوحنا الأولى.png
+    - assets/images/يوحنا الثانية.png
+    - assets/images/يوحنا الثالثة.png
+    - assets/images/يهوذا.png
+    - assets/images/رؤيا يوحنا اللاهوتي.png
+
+    - assets/data/bible_text.json
+    - assets/data/psalm_titles.json
+    - assets/data/canonical_books/
+    - assets/data/commentary/
+    - assets/data/commentary/fikry/
+    - assets/data/commentary/tadros/
+    - assets/fonts/
+
+  fonts:
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+    - family: ScheherazadeNew
+      fonts:
+        - asset: assets/fonts/ScheherazadeNew-Regular.ttf
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  min_sdk_android: 21
